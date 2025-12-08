@@ -1,0 +1,496 @@
+/* static/css/marvel-theme.css */
+/* Дополнительные стили для темы Marvel */
+
+/* Эффекты и анимации */
+@keyframes marvel-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(237, 29, 36, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(237, 29, 36, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(237, 29, 36, 0); }
+}
+
+@keyframes shield-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes power-glow {
+    0%, 100% { text-shadow: 0 0 5px #ffd700, 0 0 10px #ffd700; }
+    50% { text-shadow: 0 0 10px #ffd700, 0 0 20px #ffd700, 0 0 30px #ff4500; }
+}
+
+/* Анимация для важных элементов */
+.pulse-animation {
+    animation: marvel-pulse 2s infinite;
+}
+
+.glow-text {
+    animation: power-glow 2s infinite;
+}
+
+/* Специальные стили для заголовков */
+.marvel-title {
+    font-family: 'Marvel', 'Arial Black', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+    display: inline-block;
+}
+
+.marvel-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #ed1d24, #ffd700, #0066cc);
+    border-radius: 2px;
+}
+
+/* Стили для навигации */
+.navbar-marvel .nav-item {
+    position: relative;
+}
+
+.navbar-marvel .nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #ed1d24;
+    transition: width 0.3s ease;
+}
+
+.navbar-marvel .nav-link:hover::before {
+    width: 100%;
+}
+
+.navbar-marvel .nav-link.active::before {
+    width: 100%;
+    background-color: #ffd700;
+}
+
+/* Стили для карточек */
+.marvel-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.marvel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(237, 29, 36, 0.1), transparent);
+    transition: left 0.5s;
+}
+
+.marvel-card:hover::before {
+    left: 100%;
+}
+
+/* Специальные стили для персонажей */
+.character-badge {
+    background: linear-gradient(45deg, #202020, #ed1d24);
+    border: 1px solid #ffd700;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.character-badge:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #ed1d24, #202020);
+}
+
+/* Стили для фильмов */
+.movie-card {
+    position: relative;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+.movie-card::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ed1d24, #ffd700, #0066cc, #ed1d24);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.movie-card:hover::after {
+    opacity: 1;
+}
+
+/* Стили для кнопок */
+.btn-marvel {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-marvel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transition: left 0.5s;
+    z-index: -1;
+}
+
+.btn-marvel:hover::before {
+    left: 100%;
+}
+
+.btn-shield {
+    background: radial-gradient(circle, #0066cc, #0047ab);
+    border: 2px solid #ffd700;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.btn-shield:hover {
+    animation: shield-spin 2s linear infinite;
+    border-color: #ed1d24;
+}
+
+/* Стили для фона */
+.marvel-bg-pattern {
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(237, 29, 36, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 102, 204, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+/* Стили для футера */
+.footer-marvel .social-icons a {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: #333;
+    color: white;
+    border-radius: 50%;
+    line-height: 40px;
+    text-align: center;
+    margin: 0 5px;
+    transition: all 0.3s;
+}
+
+.footer-marvel .social-icons a:hover {
+    background: #ed1d24;
+    transform: translateY(-5px);
+}
+
+/* Стили для глоссария */
+.glossary-card {
+    border-left: 4px solid #ed1d24;
+    transition: all 0.3s;
+}
+
+.glossary-card:hover {
+    border-left: 4px solid #ffd700;
+    transform: translateX(10px);
+}
+
+/* Стили для карусели */
+.carousel-marvel .carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #666;
+    margin: 0 5px;
+}
+
+.carousel-marvel .carousel-indicators button.active {
+    background-color: #ed1d24;
+    transform: scale(1.2);
+}
+
+/* Стили для модального окна */
+.modal-marvel .modal-content {
+    background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+    border: 2px solid #ed1d24;
+}
+
+.modal-marvel .modal-header {
+    border-bottom: 1px solid #ed1d24;
+}
+
+.modal-marvel .modal-footer {
+    border-top: 1px solid #ed1d24;
+}
+
+/* Стили для форм */
+.form-marvel input,
+.form-marvel textarea {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid #666;
+    color: white;
+    transition: all 0.3s;
+}
+
+.form-marvel input:focus,
+.form-marvel textarea:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: #ed1d24;
+    box-shadow: 0 0 0 0.25rem rgba(237, 29, 36, 0.25);
+    color: white;
+}
+
+/* Стили для таблиц */
+.table-marvel {
+    background-color: rgba(32, 32, 32, 0.9);
+    color: white;
+}
+
+.table-marvel thead th {
+    background-color: #ed1d24;
+    color: white;
+    border-bottom: 2px solid #ffd700;
+}
+
+.table-marvel tbody tr:hover {
+    background-color: rgba(237, 29, 36, 0.1);
+}
+
+/* Прогресс-бары */
+.progress-marvel {
+    height: 10px;
+    background-color: #333;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-marvel .progress-bar {
+    background: linear-gradient(90deg, #ed1d24, #ffd700);
+    transition: width 1s ease-in-out;
+}
+
+/* Адаптивные стили */
+@media (max-width: 768px) {
+    .marvel-title {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+    
+    .character-badge {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+    }
+    
+    .btn-shield {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+    
+    .section-title {
+        font-size: 1.3rem;
+        padding: 15px 0;
+    }
+}
+
+/* Специальные эффекты для конкретных персонажей */
+.iron-man-effect {
+    background: linear-gradient(135deg, rgba(237, 29, 36, 0.1), rgba(255, 215, 0, 0.1));
+}
+
+.captain-america-effect {
+    background: linear-gradient(135deg, rgba(0, 102, 204, 0.1), rgba(237, 29, 36, 0.1));
+}
+
+.thor-effect {
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 215, 0, 0.1));
+}
+
+.hulk-effect {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.1), rgba(34, 139, 34, 0.1));
+}
+
+.black-widow-effect {
+    background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(0, 0, 0, 0.1));
+}
+
+.hawkeye-effect {
+    background: linear-gradient(135deg, rgba(128, 0, 128, 0.1), rgba(0, 0, 128, 0.1));
+}
+
+/* Эффект для активных ссылок */
+.active-link {
+    position: relative;
+    color: #ffd700 !important;
+}
+
+.active-link::after {
+    content: '⚡';
+    position: absolute;
+    right: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.8rem;
+    color: #ffd700;
+}
+
+/* Стили для блоков цитат */
+.marvel-quote {
+    border-left: 4px solid #ed1d24;
+    padding-left: 20px;
+    font-style: italic;
+    background: rgba(237, 29, 36, 0.05);
+    padding: 15px;
+    border-radius: 0 10px 10px 0;
+}
+
+.marvel-quote::before {
+    content: '"';
+    font-size: 2rem;
+    color: #ed1d24;
+    margin-right: 5px;
+}
+
+.marvel-quote::after {
+    content: '"';
+    font-size: 2rem;
+    color: #ed1d24;
+    margin-left: 5px;
+}
+
+/* Стили для списков */
+.marvel-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.marvel-list li {
+    padding: 8px 0;
+    padding-left: 30px;
+    position: relative;
+}
+
+.marvel-list li::before {
+    content: '🛡️';
+    position: absolute;
+    left: 0;
+    color: #ed1d24;
+}
+
+/* Эффект параллакса */
+.parallax-section {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 300px;
+    position: relative;
+}
+
+.parallax-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.parallax-content {
+    position: relative;
+    z-index: 2;
+    padding: 60px 0;
+}
+
+/* Стили для иконок */
+.icon-shield {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #0066cc, #0047ab);
+    border-radius: 50%;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 10px;
+    border: 2px solid #ffd700;
+}
+
+.icon-avengers {
+    color: #ed1d24;
+    font-size: 1.5rem;
+    margin-right: 8px;
+}
+
+/* Стили для разделителей */
+.divider-marvel {
+    height: 3px;
+    background: linear-gradient(90deg, #ed1d24, #ffd700, #0066cc);
+    margin: 30px 0;
+    border: none;
+}
+
+/* Анимация появления */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Стили для счетчиков и статистики */
+.stats-box {
+    background: rgba(237, 29, 36, 0.1);
+    border: 1px solid rgba(237, 29, 36, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stats-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(237, 29, 36, 0.2);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ffd700;
+    display: block;
+}
+
+.stats-label {
+    font-size: 0.9rem;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}

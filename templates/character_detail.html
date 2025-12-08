@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}{{ character.name }}{% endblock %}
+
+{% block content %}
+<div class="character-header text-center">
+    <h1 class="display-4 text-warning">{{ character.name }}</h1>
+    <p class="lead">Настоящее имя: {{ character.real_name }}</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="marvel-card p-3">
+            <img src="{{ url_for('static', filename='images/' + character.image) }}" 
+                 class="character-image w-100" 
+                 alt="{{ character.name }}">
+            <div class="text-center mt-3">
+                <p class="mb-1"><strong>Актер:</strong> {{ character.actor }}</p>
+                <p><strong>Первое появление:</strong> {{ character.first_appearance }}</p>
+            </div>
+        </div>
+        
+        <div class="marvel-card p-3 mt-4">
+            <h5><i class="fas fa-share-alt text-danger"></i> Быстрые ссылки</h5>
+            <div class="d-grid gap-2">
+                <a href="{{ url_for('characters') }}" class="btn btn-outline-light">
+                    <i class="fas fa-arrow-left"></i> Все персонажи
+                </a>
+                <a href="{{ url_for('movies') }}" class="btn btn-outline-light">
+                    <i class="fas fa-film"></i> Все фильмы
+                </a>
+                <a href="https://www.marvel.com/characters/{{ character.name.lower().replace(' ', '-') }}" 
+                   class="btn btn-outline-danger" target="_blank">
+                    <i class="fab fa-marvel"></i> Marvel.com
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="marvel-card p-4">
+            <h3 class="text-warning">Описание</h3>
+            <p>{{ character.description }}</p>
+            
+            <h4 class="text-warning mt-4">Фильмы с участием {{ character.name.split(' ')[0] }}</h4>
+            <div class="row">
+                {% for movie in movies %}
+                <div class="col-md-6 mb-3">
+                    <div class="marvel-card p-3 h-100">
+                        <h5>{{ movie.title }}</h5>
+                        <p class="small">{{ movie.description[:100] }}...</p>
+                        <a href="{{ url_for('movies') }}" class="btn btn-sm btn-marvel">
+                            Подробнее о фильме
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            
+            {% if character.name == 'Железный человек' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-cog text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Гениальный интеллект</li>
+                    <li>Костюм с реактором дуги</li>
+                    <li>Полеты и энергетическое оружие</li>
+                    <li>Искусственный интеллект ПЯТНИЦА</li>
+                </ul>
+            </div>
+            {% elif character.name == 'Капитан Америка' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-shield-alt text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Сверхчеловеческая сила и ловкость</li>
+                    <li>Ускоренное исцеление</li>
+                    <li>Мастер рукопашного боя</li>
+                    <li>Вибраниумный щит</li>
+                </ul>
+            </div>
+            {% elif character.name == 'Тор' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-bolt text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Контроль над молнией и погодой</li>
+                    <li>Сверхчеловеческая сила и долголетие</li>
+                    <li>Полеты с помощью Мьёльнира</li>
+                    <li>Бог грома Асгарда</li>
+                </ul>
+            </div>
+            {% elif character.name == 'Халк' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-fist-raised text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Невероятная физическая сила</li>
+                    <li>Регенерация и неуязвимость</li>
+                    <li>Прыжки на огромные расстояния</li>
+                    <li>Гениальный интеллект в форме Брюса Бэннера</li>
+                </ul>
+            </div>
+            {% elif character.name == 'Черная вдова' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-user-secret text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Мастер рукопашного боя и шпионажа</li>
+                    <li>Эксперт по оружию и технологиям</li>
+                    <li>Высокий уровень акробатики</li>
+                    <li>Невероятная стойкость и выносливость</li>
+                </ul>
+            </div>
+            {% elif character.name == 'Соколиный глаз' %}
+            <div class="mt-4">
+                <h5><i class="fas fa-bullseye text-danger"></i> Способности</h5>
+                <ul>
+                    <li>Невероятная меткость с любым оружием</li>
+                    <li>Мастер рукопашного боя</li>
+                    <li>Эксперт по стрельбе из лука</li>
+                    <li>Тактическое мышление</li>
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        
+        <div class="marvel-card p-4 mt-4">
+            <h5 class="text-warning">Интересные факты</h5>
+            <p>Больше информации о {{ character.name }} вы можете найти на:</p>
+            <a href="https://marvel.fandom.com/wiki/{{ character.name.replace(' ', '_') }}" 
+               class="btn btn-outline-light me-2" target="_blank">
+                Marvel Wiki
+            </a>
+            <a href="https://www.imdb.com/find?q={{ character.actor }}&s=nm" 
+               class="btn btn-outline-light" target="_blank">
+                Фильмография актера
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

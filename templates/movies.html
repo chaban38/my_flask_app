@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Фильмы Мстителей{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Фильмы Мстителей</h1>
+
+<div class="row">
+    {% for movie in movies %}
+    <div class="col-md-6 col-lg-3 mb-4">
+        <div class="marvel-card h-100 d-flex flex-column"> <!-- Добавили flex-column -->
+            <img src="{{ url_for('static', filename='images/' + movie.image) }}" 
+                 class="card-img-top" 
+                 alt="{{ movie.title }}"
+                 data-bs-toggle="tooltip" 
+                 data-bs-placement="top" 
+                 title="{{ movie.title }}">
+            <div class="card-body d-flex flex-column flex-grow-1"> <!-- Добавили flex-классы -->
+                <h5 class="card-title">{{ movie.title }}</h5>
+                <p class="card-text flex-grow-1 mb-3">{{ movie.description }}</p> <!-- flex-grow-1 и отступ -->
+                
+                <div class="mb-3">
+                    <h6 class="d-inline">Персонажи:</h6>
+                    <div class="d-inline-flex flex-wrap ms-2">
+                        {% for char_id in movie.characters[:3] %}
+                            {% if char_id in characters_dict %}
+                            <a href="{{ url_for('character_detail', character_id=char_id) }}" 
+                               class="badge bg-danger text-decoration-none me-1 mb-1"
+                               data-bs-toggle="tooltip"
+                               title="{{ characters_dict[char_id].name }}">
+                                {{ characters_dict[char_id].name.split(' ')[0] }}
+                            </a>
+                            {% endif %}
+                        {% endfor %}
+                        {% if movie.characters|length > 3 %}
+                            <span class="badge bg-secondary mb-1">+{{ movie.characters|length - 3 }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="mt-auto"> <!-- Пуш вниз для выравнивания -->
+                    <h6 class="mb-2">Смотреть онлайн:</h6>
+                    <div class="d-flex flex-wrap gap-1"> <!-- Уменьшили gap -->
+                        {% for platform, link in movie.watch_links.items() %}
+                        <a href="{{ link }}" class="btn btn-sm btn-outline-light flex-fill text-center" target="_blank" 
+                           style="min-width: 80px;"> <!-- flex-fill и min-width -->
+                            {{ platform }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-4"> <!-- Обернули в row для выравнивания ширины -->
+    <div class="col-12"> <!-- col-12 для полной ширины -->
+        <div class="marvel-card p-4">
+            <div class="row align-items-center">
+                <div class="col-md-1 text-center mb-3 mb-md-0">
+                    <h4 class="text-warning mb-0">
+                        <i class="fas fa-external-link-alt fa-lg"></i>
+                    </h4>
+                </div>
+                <div class="col-md-11">
+                    <h4 class="text-warning d-inline">Дополнительные ресурсы</h4>
+                    <p class="d-inline ms-3">Для получения дополнительной информации о фильмах Мстителей посетите:</p>
+                    <ul class="mt-3 mb-0">
+                        <li class="mb-2">
+                            <a href="https://www.marvel.com/movies" class="text-danger" target="_blank">
+                                <i class="fas fa-external-link-alt me-2"></i>Официальный сайт Marvel Movies
+                            </a>
+                        </li>
+                        <li class="mb-2">
+                            <a href="https://www.imdb.com/list/ls000025222/" class="text-danger" target="_blank">
+                                <i class="fas fa-film me-2"></i>Все фильмы Marvel на IMDb
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.rottentomatoes.com/franchise/marvel_cinematic_universe" class="text-danger" target="_blank">
+                                <i class="fas fa-star me-2"></i>Рейтинги на Rotten Tomatoes
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
