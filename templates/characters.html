@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Персонажи Мстителей{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Персонажи Мстителей</h1>
+
+<div class="row equal-height-cards">
+    {% for character in characters %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="marvel-card h-100 d-flex flex-column 
+            {% if character.name == 'Железный человек' %}iron-man-card
+            {% elif character.name == 'Капита́н Аме́рика' %}captain-card
+            {% elif character.name == 'Тор' %}thor-card
+            {% elif character.name == 'Халк' %}hulk-card
+            {% elif character.name == 'Чёрная Вдова' %}widow-card
+            {% elif character.name == 'Соколиный глаз' %}hawkeye-card
+            {% endif %}">
+            <div class="card-img-container">
+                <img src="{{ url_for('static', filename='images/' + character.image) }}" 
+                     class="card-img-top" 
+                     alt="{{ character.name }}"
+                     data-bs-toggle="tooltip"
+                     title="{{ character.name }}">
+            </div>
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title character-name">{{ character.name }}</h5>
+                <div class="real-name-container mb-3">
+                    <i class="fas fa-user-secret real-name-icon"></i>
+                    <span class="real-name-text">{{ character.real_name }}</span>
+                </div>
+                <p class="card-text character-description flex-grow-1">{{ character.description[:150] }}...</p>
+                
+                <!-- Фиксированная нижняя часть -->
+                <div class="character-footer fixed-height-footer mt-auto pt-3">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <!-- Блок актера -->
+                        <div class="actor-info d-flex align-items-center">
+                            <i class="fas fa-user actor-icon me-2"></i>
+                            <span class="actor-name" title="{{ character.actor }}">
+                                {{ character.actor }}
+                            </span>
+                        </div>
+                        
+                        <!-- Кнопка подробнее -->
+                        <a href="{{ url_for('character_detail', character_id=character.id) }}" 
+                           class="btn btn-sm btn-marvel">
+                            <i class="fas fa-arrow-right me-1"></i> Подробнее
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

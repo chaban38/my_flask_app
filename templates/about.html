@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block title %}Об авторе{% endblock %}
+
+{% block content %}
+<h1 class="section-title">Об авторе проекта</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="author-card">
+            <h2 class="text-warning mb-4">Информация о разработчике</h2>
+
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <!-- Фото разработчика -->
+                        <div class="developer-photo-container mb-3">
+                            <img src="{{ url_for('static', filename='images/developer.JPG') }}"
+                                 alt="Фото разработчика"
+                                 class="developer-photo img-fluid rounded-circle border border-3 border-danger">
+                        </div>
+                        <h5 class="text-warning">Родыгин Артём</h5>
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <!-- Дополнительная информация над текстом -->
+                    <div class="education-info mb-4">
+                        <div class="education-item mb-3">
+                            <div class="education-label text-warning">
+                                <i class="fas fa-university me-2"></i>Учебное заведение:
+                            </div>
+                            <div class="education-value">ИРНИТУ</div>
+                        </div>
+                        <div class="education-item mb-3">
+                            <div class="education-label text-warning">
+                                <i class="fas fa-graduation-cap me-2"></i>Курс:
+                            </div>
+                            <div class="education-value">1</div>
+                        </div>
+                        <div class="education-item mb-3">
+                            <div class="education-label text-warning">
+                                <i class="fas fa-code me-2"></i>Специальность:
+                            </div>
+                            <div class="education-value">Информационные системы и технологии в административном управлении</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Текст "Приветствую..." на всю ширину блока -->
+                <div class="col-12"> <!-- Изменено: col-12 вместо col-md-8 -->
+                    <div class="about-text mt-3">
+                        <p class="lead mb-0">Приветствую. Я разработчик и фанат вселенной Marvel. Этот сайт создан как образовательный проект с использованием Flask и Bootstrap. Цель проекта - создать информативный ресурс о фильмах Мстителей с современным дизайном и удобной навигацией.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-warning mb-3"><i class="fas fa-cogs"></i> Технологии проекта</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> Flask - Python веб-фреймворк
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> Bootstrap 5 - CSS фреймворк
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> HTML5 и CSS3
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> JavaScript
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> Адаптивный дизайн
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-check text-success"></i> PythonAnywhere для хостинга
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="marvel-card p-4 mb-4">
+            <h4 class="text-warning"><i class="fas fa-link"></i> Полезные ссылки</h4>
+            <div class="d-grid gap-2 mt-3">
+                <a href="https://github.com/chaban38/my_flask_app.git" class="btn btn-outline-light">
+                    <i class="fab fa-github"></i> GitHub репозиторий
+                </a>
+                <a href="https://flask.palletsprojects.com/" class="btn btn-outline-light" target="_blank">
+                    <i class="fas fa-book"></i> Документация Flask
+                </a>
+                <a href="https://getbootstrap.com/" class="btn btn-outline-light" target="_blank">
+                    <i class="fab fa-bootstrap"></i> Bootstrap 5
+                </a>
+                <a href="https://www.pythonanywhere.com/" class="btn btn-outline-light" target="_blank">
+                    <i class="fas fa-cloud"></i> PythonAnywhere
+                </a>
+            </div>
+        </div>
+
+        <!-- Контакты (перемещены сюда) -->
+        <div class="marvel-card p-4">
+            <h5 class="text-warning mb-3">
+                <i class="fas fa-address-card"></i> Контакты
+            </h5>
+            <ul class="list-unstyled contact-list">
+                <li class="mb-3 d-flex align-items-center">
+                    <div class="contact-icon-container me-3">
+                        <i class="fas fa-envelope fa-lg text-danger"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-label">Email</div>
+                        <div class="contact-value">afrikanrodygin@gmail.com</div>
+                    </div>
+                </li>
+                <li class="d-flex align-items-center">
+                    <div class="contact-icon-container me-3">
+                        <i class="fas fa-phone fa-lg text-danger"></i>
+                    </div>
+                    <div class="contact-details">
+                        <div class="contact-label">Телефон</div>
+                        <div class="contact-value">+7 (924) 708-50-10</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
